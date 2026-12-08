@@ -34,6 +34,8 @@ export default tseslint.config(
   },
   {
     files: ["**/*.{js,jsx,ts,tsx}"],
+    // shadcn/ui sources define the design system; lint only app code.
+    ignores: ["src/components/ui/**"],
     plugins: { shadcn },
     rules: {
       "shadcn/no-restyle": "error",
