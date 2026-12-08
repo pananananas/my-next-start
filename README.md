@@ -1,29 +1,53 @@
-# Create T3 App
+# ewoj next start
 
-This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+Minimal Next.js starter.
 
-## What's next? How do I make an app with this?
+## Stack
 
-We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.
+- [Next.js 16](https://nextjs.org) (App Router, Turbopack) + [React 19](https://react.dev)
+- [TypeScript 6](https://www.typescriptlang.org)
+- [Tailwind CSS 4](https://tailwindcss.com)
+- [shadcn/ui](https://ui.shadcn.com) (React Aria base) + [lucide](https://lucide.dev) icons
+- [next-themes](https://github.com/pacocoursey/next-themes) dark mode (follows system)
+- [Geist](https://vercel.com/font) Sans + Mono fonts
+- [@t3-oss/env-nextjs](https://env.t3.gg) + [Zod 4](https://zod.dev) env validation
+- [ESLint 9](https://eslint.org) + [@shadcn/lint](https://github.com/shadcn-ui/lint) design-system rules, [Prettier](https://prettier.io)
 
-If you are not familiar with the different technologies used in this project, please refer to the respective docs. If you still are in the wind, please join our [Discord](https://t3.gg/discord) and ask for help.
+## Getting started
 
-- [Next.js](https://nextjs.org)
-- [NextAuth.js](https://next-auth.js.org)
-- [Prisma](https://prisma.io)
-- [Drizzle](https://orm.drizzle.team)
-- [Tailwind CSS](https://tailwindcss.com)
-- [tRPC](https://trpc.io)
+```bash
+bun install
+cp .env.example .env
+bun dev
+```
 
-## Learn More
+## Scripts
 
-To learn more about the [T3 Stack](https://create.t3.gg/), take a look at the following resources:
+| Script                 | Does                             |
+| ---------------------- | -------------------------------- |
+| `bun dev`              | Dev server                       |
+| `bun run build`        | Production build                 |
+| `bun run preview`      | Build + start                    |
+| `bun run check`        | Lint + typecheck                 |
+| `bun run lint:fix`     | Lint with autofix                |
+| `bun run format:write` | Format with Prettier             |
 
-- [Documentation](https://create.t3.gg/)
-- [Learn the T3 Stack](https://create.t3.gg/en/faq#what-learning-resources-are-currently-available) — Check out these awesome tutorials
+## Structure
 
-You can check out the [create-t3-app GitHub repository](https://github.com/t3-oss/create-t3-app) — your feedback and contributions are welcome!
+```
+src/
+  app/             routes, layout
+  components/ui/   shadcn/ui components (add via `bunx shadcn add <name>`)
+  lib/             utils
+  providers/       React context providers
+  styles/          globals.css (Tailwind + shadcn theme tokens)
+  env.js           env schema
+```
 
-## How do I deploy this?
+Import alias: `~/*` → `src/*`.
 
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+## Notes
+
+- `@shadcn/lint` rules apply to app code only; `src/components/ui/**` is exempt.
+- New env vars: add to `src/env.js` and `.env.example`.
+- Skip env validation (e.g. Docker builds): `SKIP_ENV_VALIDATION=1 bun run build`.
