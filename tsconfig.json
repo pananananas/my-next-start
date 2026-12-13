@@ -8,7 +8,8 @@
     "resolveJsonModule": true,
     "moduleDetection": "force",
     "types": [
-      "node"
+      "node",
+      "bun"
     ],
     "isolatedModules": true,
     "verbatimModuleSyntax": true,

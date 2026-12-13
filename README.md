@@ -29,8 +29,18 @@ bun dev
 | `bun run build`        | Production build                 |
 | `bun run preview`      | Build + start                    |
 | `bun run check`        | Lint + typecheck                 |
+| `bun test`             | Unit tests (`bun:test`)          |
+| `bun run smoke`        | End-to-end smoke script          |
 | `bun run lint:fix`     | Lint with autofix                |
 | `bun run format:write` | Format with Prettier             |
+
+## Testing
+
+- **Unit tests:** `*.test.ts` next to the file under test, using `bun:test`. Test pure logic first: `modules/<feature>/server/services`, calculations, parsing, validation. Example: `src/lib/utils.test.ts`.
+- **Smoke script:** `scripts/smoke.ts` runs the main user path end to end against real services (no UI, no LLM) and exits non-zero on failure. Extend it with each feature; never delete it.
+- **File-backed data:** services read the data directory from config/env, so tests and the smoke script run on a temporary copy and never touch real data.
+- **LLM code:** test the deterministic parts (tools, calculations, guards) directly; keep model calls out of unit tests.
+- **Before every commit:** `bun run check && bun test && bun run smoke`.
 
 ## Structure
 
