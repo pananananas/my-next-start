@@ -34,17 +34,49 @@ bun dev
 
 ## Structure
 
+Inside src/:
+
 ```
-src/
-  app/             routes, layout
-  components/ui/   shadcn/ui components (add via `bunx shadcn add <name>`)
-  lib/             utils
-  providers/       React context providers
-  styles/          globals.css (Tailwind + shadcn theme tokens)
-  env.js           env schema
+app/                           # routing only, keep thin
+  (<group>)/
+    layout.tsx
+    <route>/
+      page.tsx                 # server component → module query
+      _components/             # UI used only by this route
+  api/
+    <feature>/route.ts         # route handlers (streaming, webhooks, client fetching)
+modules/
+  <feature>/
+    schemas/                   # zod, shared by client and server
+    const/  errors/
+    server/                    # import "server-only"
+      services/                # one use case per file
+      data/                    # data access (fixtures/in-memory until a DB exists)
+      actions.ts               # "use server" -> service
+      queries.ts               # reads for server components
+    client/
+      hooks/
+      components/              # UI shared by more than one route
+    index.ts                   # client-safe exports only
+    server.ts                  # server-only exports
+core/                          # cross-cutting: action wrapper, errors, logger
+clients/                       # external API clients
+components/
+  ui/                          # shadcn primitives
+providers/                     # React context providers
+lib/                           # small generic helpers
+styles/
+env.js                         # env schema
 ```
 
 Import alias: `~/*` → `src/*`.
+
+### Conventions
+
+- `app/` composes modules; business logic lives in `modules/<feature>/server/services`.
+- Server components read through `queries.ts`; mutations go through `actions.ts`.
+- Never import `server.ts` or `server/*` from client code; `index.ts` must stay client-safe.
+- Promote route `_components` to `modules/<feature>/client/components` (or `components/`) once a second route uses them.
 
 ## Notes
 
